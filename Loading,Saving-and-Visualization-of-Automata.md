@@ -1,3 +1,4 @@
+AALpy can load, save, and visualize any supported automata.
 
 ### Loading and saving automatas to file
 ```python
