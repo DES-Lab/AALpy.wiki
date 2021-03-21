@@ -9,6 +9,36 @@ Once you have done so, you should have an input alphabet, implemented SUL and an
 
 ### Printing Learning Progress
 
+Oftentimes we want to know the current status of learning.
+Therefore, we preset 4 printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
+They are set by setting the ``print_level`` parameter of the learning algorithm to one of the following:
+
+- 0 -> No printing during learning
+- 1 -> Only display learning statistics when the learning is done
+- 2 -> In each learning round, print the number of states of the current hypothesis
+- 3 -> In each learning round, print the complete observation table
+
+Example learning statistics printout.
+```
+-----------------------------------
+Learning Finished.
+Learning Rounds:  2
+Number of states: 4
+Time (in seconds)
+  Total                : 0.0
+  Learning algorithm   : 0.0
+  Conformance checking : 0.0
+Learning Algorithm
+ # Membership Queries  : 16
+ # MQ Saved by Caching : 10
+ # Steps               : 45
+Equivalence Query
+ # Membership Queries  : 47
+ # Steps               : 530
+-----------------------------------
+```
+
+Example observation table. ```========================================``` denotes the begging of the extended S set.
 ```
 ----------------------------------------
 Prefixes / E set |()    |('b',) |('a',) 
