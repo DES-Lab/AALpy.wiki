@@ -89,6 +89,11 @@ info = {
 if cache_and_non_det_check:
     info['cache_saved'] = sul.num_cached_queries
 ```
+### Maximum Number of Learning Rounds
+
+Sometimes we want to stop learning earlier. It might be due to the model size or time constraints.
+If `max_learning_rounds` is set, learning will terminated after `max_learning_rounds` value.
+
 ## Learning Deterministic Systems
 
 ### Cache
