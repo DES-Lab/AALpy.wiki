@@ -98,8 +98,21 @@ If `max_learning_rounds` is set, learning will terminated after `max_learning_ro
 
 ## Learning Deterministic Systems
 
+Following are the most important aspects of the deterministic automata learning that the user can change.
+Most users can simply use the default values of the ``run_Lstar`` method.
+For all possible variation of basic L* algorithm, refer to:
+https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
+
 ### Cache
+
+Cache is a multiset of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. For all deterministic systems, cache is enabled by default. We suggest always leaving it enabled.
+
+Cache is most valuable for non-simulated systems or systems where each step/reset is computationally/time expansive. Little overhead introduced by cache is not compatible by the speedup obtained by saving several membership queries.
 
 ### Counterexample Processioning
 
-### Suffix Options
+
+
+https://emuskardin.github.io/AALpy/aalpy/learning_algs/non_deterministic/OnfsmLstar.html
+
+https://emuskardin.github.io/AALpy/aalpy/learning_algs/stochastic/StochasticLStar.html
