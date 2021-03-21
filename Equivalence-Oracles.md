@@ -8,4 +8,6 @@ Equivalence oracles are found in AALpy are:
 - Fixed Prefix Random Walk
 - k-State Transition Coverage
 - Transition/Same State Focus
+- Complete Breadth First Exploration
+- Cache-based 
 - Interactive Oracle
