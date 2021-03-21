@@ -5,6 +5,8 @@ Once you have implemented SUL, you need to select the equivalence oracle. For mo
 
 Once you have done so, you should have an input alphabet, implemented SUL and an equivalence oracle. Now let us **some, but most used and valuable** parameters that you can customize while learning. For in depth look for all parameters, take a look at the official documentation.
 
+Following are the parameters that are valid for learning deterministic, non-deterministic and stochastic systems.
+
 ## Common Learning Options
 
 ### Printing Learning Progress
