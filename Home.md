@@ -1,13 +1,5 @@
 # Welcome to the AALpy Wiki!
 
-## Structure of the Wiki
-
-
-
-
-
-###
-
 AALpy is a light-weight active automata learning library written in pure Python. 
 By implementing a single method and a few lines of 
 configuration, you can start learning automata. 
