@@ -41,10 +41,13 @@ from aalpy.learning_algs import run_Lstar
 
 # load an automaton
 automaton = load_automaton_from_file('path_to_the_file.dot')
+
 # or randomly generate one
 random_dfa = generate_random_dfa(alphabet=[1,2,3,4,5],num_states=2000, num_accepting_states=200)
+
 # get input alphabet of the automaton
 alphabet = random_dfa.get_input_alphabet()
+
 # create a SUL instance for the automaton/system under learning
 sul = DfaSUL(random_dfa)
 
