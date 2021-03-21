@@ -105,12 +105,15 @@ https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
 
 ### Cache
 
-Cache is a multiset of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. For all deterministic systems, cache is enabled by default. We suggest always leaving it enabled.
+Cache is a multiset of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. **For all deterministic systems, cache is enabled by default. We strongly suggest always leaving it enabled.**
 
-Cache is most valuable for non-simulated systems or systems where each step/reset is computationally/time expansive. Little overhead introduced by cache is not compatible by the speedup obtained by saving several membership queries.
+Usage of cache is important when learning non-simulated systems or systems where each step/reset is computationally/time expansive. Little overhead introduced by cache is not compatible by the speedup obtained by saving several membership queries.
+
+When is it acceptable to disable cache? If the system you are learning has fast step/membership queries and you are certain that it will behave deterministically. 
 
 ### Counterexample Processioning
 
+AALpy offers 3 different counterexample processing options.
 
 
 https://emuskardin.github.io/AALpy/aalpy/learning_algs/non_deterministic/OnfsmLstar.html
