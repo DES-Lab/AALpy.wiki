@@ -3,7 +3,7 @@ When testing our algorithms or equivalence oracles, we would like to have a wide
 Therefore, with AALpy, you can generate a random automaton for any supported formalism. You simply define the number of states, size of the input (and where applicable output) alphabet.
 For some formalisms, there are some other miscellaneous options available. 
 
-Short case study was conducted on many random automata and results can be seen in the Evaluation section.
+A short case study was conducted on many random automata and results can be seen in the Evaluation section.
 ***
 
 So let us explain all possible functions and their parameters. They are imported ```from aalpy.utils import <function_name>```
