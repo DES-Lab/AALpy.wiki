@@ -61,3 +61,51 @@ learned_dfa = run_Lstar(alphabet, sul, eq_oracle, automaton_type='dfa')
 save_automaton_to_file(learned_dfa, path='Learned_Automaton', file_type='dot')
 visualize_automaton(learned_dfa)
 ```
+Other example that shows how easy it is to learn a regular expression with AALpy.
+For more details on this example take a look at - [How to learn Regex with AALpy](https://github.com/emuskardin/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
+
+```python
+from aalpy.oracles import StatePrefixEqOracle
+from aalpy.SULs import RegexSUL
+from aalpy.learning_algs import run_Lstar
+
+regex = 'abc(b|c)+(ab|c)*'
+alphabet = ['a', 'b', 'c']
+
+regex_sul = RegexSUL(regex)
+
+eq_oracle = StatePrefixEqOracle(alphabet, regex_sul, walks_per_state=100,
+                                walk_len=20)
+
+learned_regex = run_Lstar(alphabet, regex_sul, eq_oracle, automaton_type='dfa', print_level=2)
+
+visualize_automaton(learned_regex)
+```
+
+This code snippet results in:
+
+```
+Hypothesis 1 has 1 states.
+Hypothesis 2 has 7 states.
+Hypothesis 3 has 8 states.
+-----------------------------------
+Learning Finished.
+Learning Rounds:  3
+Number of states: 8
+Time (in seconds)
+  Total                : 0.05
+  Learning algorithm   : 0.0
+  Conformance checking : 0.05
+Learning Algorithm
+ # Membership Queries  : 85
+ # MQ Saved by Caching : 120
+ # Steps               : 582
+Equivalence Query
+ # Membership Queries  : 800
+ # Steps               : 18173
+-----------------------------------
+```
+
+and 
+
+![](https://github.com/emuskardin/AALpy/blob/master/docs/regex_example_wiki.png)
