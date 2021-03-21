@@ -99,7 +99,9 @@ If `max_learning_rounds` is set, learning will terminated after `max_learning_ro
 ## Learning Deterministic Systems
 
 Following are the most important aspects of the deterministic automata learning that the user can change.
-Most users can simply use the default values of the ``run_Lstar`` method.
+Most users can simply use the default values of the ``run_Lstar`` method with appropriate `automaton_type` value.
+`automaton_type` determines whether DFA, Mealy machine or Moore machine will be learned.
+
 For all possible variation of basic L* algorithm, refer to:
 https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
 
@@ -113,9 +115,16 @@ When is it acceptable to disable cache? If the system you are learning has fast 
 
 ### Counterexample Processioning
 
-AALpy offers 3 different counterexample processing options.
+AALpy offers 3 different counterexample processing options. We suggest using Riverst-Schapire counterexample processing.
+User can select either `None`, `'rs'` (Riverst-Schapire) or `'longest_prefix'` (Shahbaz-Groz) as a counterexample processing strategy. If no counterexample processing is selected, then the consistency check will be used. 
 
+For more details take a look at: https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/CounterExampleProcessing.html
 
-https://emuskardin.github.io/AALpy/aalpy/learning_algs/non_deterministic/OnfsmLstar.html
+## Learning Stochastic Systems
 
 https://emuskardin.github.io/AALpy/aalpy/learning_algs/stochastic/StochasticLStar.html
+
+## Learning Non-Deterministic Systems
+
+For more details, please refer to:
+https://emuskardin.github.io/AALpy/aalpy/learning_algs/non_deterministic/OnfsmLstar.html
