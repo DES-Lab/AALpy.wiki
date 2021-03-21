@@ -122,7 +122,7 @@ For more details take a look at https://emuskardin.github.io/AALpy/aalpy/learnin
 
 ## Learning Stochastic Systems
 
-https://emuskardin.github.io/AALpy/aalpy/learning_algs/stochastic/StochasticLStar.html
+For more details, please refer to: https://emuskardin.github.io/AALpy/aalpy/learning_algs/stochastic/StochasticLStar.html
 
 ## Learning Non-Deterministic Systems
 
