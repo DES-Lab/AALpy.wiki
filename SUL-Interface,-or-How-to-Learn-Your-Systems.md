@@ -1,5 +1,4 @@
-
-### SUL Interface
+# SUL Interface
 
 The system under learning (SUL) is a basic abstract class that all systems that you want to learn have to implement.
 When inferring loaded or randomly generated automata, one only has to pass it to the appropriate SUL found in 
@@ -17,7 +16,23 @@ Membership query is a sequence of steps.
 For further examples on how to implement SUL refer to:
 [aalpy/SULs/](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/)
 
+# Input Alphabet
+
+Input alphabet is a list of any hashable object, most often strings or integers.
+In the step method of the SUL interface receives an element from input alphabet and
+performs a system action based on it.
+
+From standard automatons (loaded from file/randomly generated), input alphabet can be obtained with:
+```python
+automaton.get_input_alphabet()
+```
+
+To see how class methods and their arguments can be used as the elements of the input alphabet, check out
+[aalpy/SULs/PyMethodSUL](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/PyMethodSUL.py)
+ and learnPythonClass in [Examples.py](https://github.com/EdiMuskardin/AALpy/blob/master/Examples.py).
+
 ***
+# Examples
 ## Example - RegexSUL
 Suppose that you want learn a regular expression. More precisely, you want to learn a grammar that accepts or rejects the same language as the regular expression.
 
@@ -108,4 +123,143 @@ and
 ## Example - MQTT
 
 Suppose now that you want to learn a MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
-You downloaded some client, and want to learn the behavior of the broker.
+You downloaded some client, and want to learn the behavior of the broker. Usual client setup would have the following signature:
+
+```python
+class MockMqttExample:
+
+    def __init__(self):
+        self.state = 'CONCLOSED'
+        self.topics = set()
+
+    def subscribe(self, topic: str):
+        ...
+
+    def unsubscribe(self, topic):
+        ...
+
+    def connect(self):
+        ...
+
+    def disconnect(self):
+        ...
+
+    def publish(self, topic):
+        ...
+```
+
+We can approach setting up the SUL in two ways.
+
+### Standard Way
+
+Usually, we would define out input alphabet to be the abstract representation of possible actions.
+Input alphabet for this experiment would be: ``` {connect, disconnect, publish, subscribe, unsubscribe}```.
+Each element of the abstract input alphabet will be mapped to the concrete method.
+For example:
+
+```
+'connect' -> self.connect()
+'publish' -> self.publish(topic='testTopic')
+...
+```
+
+Complete learning procedure would then look like this:
+
+```python
+from aalpy.base import SUL
+from aalpy.oracles import RandomWalkEqOracle
+from aalpy.learning_algs import run_Lstar
+from aalpy.utils import visualize_automaton
+
+class MQTT_SUL(SUL):
+    def __init__(self):
+        super().__init__()
+        self.mqtt = MockMqttExample()
+
+        self.abstract_to_concrete_mapping = {
+            'connect': self.mqtt.connect,
+            'disconnect': self.mqtt.disconnect,
+            'publish': self.mqtt.publish,
+            'subscribe': self.mqtt.subscribe,
+            'unsubscribe': self.mqtt.unsubscribe
+        }
+
+    def pre(self):
+        self.mqtt.state = 'CONCLOSED'
+
+    def post(self):
+        self.mqtt.topics.clear()
+
+    def step(self, letter):
+        if letter in {"publish", "subscribe", "unsubscribe"}:
+            return self.abstract_to_concrete_mapping[letter](topic='testTopic')
+        return self.abstract_to_concrete_mapping[letter]()
+
+sul = MQTT_SUL()
+input_al = list(sul.abstract_to_concrete_mapping.keys())
+
+eq_oracle = RandomWalkEqOracle(input_al, sul, num_steps=2000, reset_after_cex=True, reset_prob=0.15)
+
+learned_mqtt= run_Lstar(input_al, sul, eq_oracle=eq_oracle, automaton_type='mealy', cache_and_non_det_check=True,
+                  print_level=2)
+
+visualize_automaton(learned_mqtt)
+```
+
+When run, following output is observed:
+
+```
+Hypothesis 1 has 3 states.
+-----------------------------------
+Learning Finished.
+Learning Rounds:  1
+Number of states: 3
+Time (in seconds)
+  Total                : 0.01
+  Learning algorithm   : 0.01
+  Conformance checking : 0.0
+Learning Algorithm
+ # Membership Queries  : 75
+ # MQ Saved by Caching : 5
+ # Steps               : 225
+Equivalence Query
+ # Membership Queries  : 324
+ # Steps               : 2000
+-----------------------------------
+Visualized model saved to Model_Visualization.pdf.
+```
+
+and
+![](https://github.com/emuskardin/AALpy/blob/master/docs/mqtt_example.PNG)
+
+### Learning Python Class
+
+Let us now consider this example as a challenge where we want to learn a behavior of some Python class.
+In this case, we would simply wrap class methods and their arguments in the ``FunctionDecorator`` and use ``PyMethodSUL``.
+Reset is then implemented by reinitiazlizing the class.
+
+```python
+from aalpy.SULs import PyMethodSUL, FunctionDecorator
+from aalpy.oracles import RandomWalkEqOracle
+from aalpy.learning_algs import run_Lstar
+from aalpy.utils import visualize_automaton
+
+# class 
+mqtt = MockMqttExample
+
+# methods weapped in the function decorators
+input_al = [FunctionDecorator(mqtt.connect), FunctionDecorator(mqtt.disconnect),
+            FunctionDecorator(mqtt.subscribe, 'topic'), FunctionDecorator(mqtt.unsubscribe, 'topic'),
+            FunctionDecorator(mqtt.publish, 'topic')]
+
+# SUL
+sul = PyClassSUL(mqtt)
+
+eq_oracle = RandomWalkEqOracle(input_al, sul, num_steps=2000, reset_after_cex=True, reset_prob=0.15)
+
+learned_mqtt = run_Lstar(input_al, sul, eq_oracle=eq_oracle, automaton_type='mealy', cache_and_non_det_check=True)
+
+visualize_automaton(learned_mqtt)
+```
+
+Execution yields the same results as previously stated MQTT example.
