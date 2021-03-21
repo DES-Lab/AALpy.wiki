@@ -9,6 +9,37 @@ Once you have done so, you should have an input alphabet, implemented SUL and an
 
 ### Printing Learning Progress
 
+```
+----------------------------------------
+Prefixes / E set |()    |('b',) |('a',) 
+----------------------------------------
+()               |True  |False  |False  
+----------------------------------------
+('a',)           |False |False  |True   
+----------------------------------------
+('b',)           |False |True   |False  
+----------------------------------------
+('b', 'a')       |False |False  |False  
+========================================
+----------------------------------------
+('a',)           |False |False  |True   
+----------------------------------------
+('b',)           |False |True   |False  
+----------------------------------------
+('a', 'a')       |True  |False  |False  
+----------------------------------------
+('a', 'b')       |False |False  |False  
+----------------------------------------
+('b', 'a')       |False |False  |False  
+----------------------------------------
+('b', 'b')       |True  |False  |False  
+----------------------------------------
+('b', 'a', 'a')  |False |True   |False  
+----------------------------------------
+('b', 'a', 'b')  |False |False  |True   
+----------------------------------------
+```
+
 ### Returning Learning Statistics
 
 ## Learning Deterministic Systems
