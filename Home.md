@@ -27,10 +27,9 @@ In case of any questions, start a discussion or open a pull request.
 ## Usage
 
 All automata learning procedures follow this high-level approach:
-- Define input alphabet
-- Define system under learning (SUL)
-- Define equivalence oracle
-- Run learning algorithm with input alphabet
+- [Define the input alphabet and system under learning (SUL)](https://github.com/emuskardin/AALpy/wiki/SUL-Interface,-or-How-to-Learn-Your-Systems)
+- [Choose the equivalence oracle](https://github.com/emuskardin/AALpy/wiki/Equivalence-Oracles)
+- [Run the learning algorithm](https://github.com/emuskardin/AALpy/wiki/Setting-Up-Learning)
 
 The following snippet demonstrates a short example in which automaton is either loaded or randomly generated and then learned.
 ```python
