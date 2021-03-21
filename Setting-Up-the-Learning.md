@@ -72,6 +72,23 @@ Prefixes / E set |()    |('b',) |('a',)
 
 ### Returning Learning Statistics
 
+If `return_data` is set to True, dictionary containing following values will be returned alongside the hypothesis once the learning is done.
+```python
+info = {
+    'learning_rounds': learning_rounds,
+    'automaton_size': len(hypothesis.states),
+    'queries_learning': sul.num_queries,
+    'steps_learning': sul.num_steps,
+    'queries_eq_oracle': eq_oracle.num_queries,
+    'steps_eq_oracle': eq_oracle.num_steps,
+    'learning_time': learning_time,
+    'eq_oracle_time': eq_query_time,
+    'total_time': total_time
+}
+# additional field for deterministic systems
+if cache_and_non_det_check:
+    info['cache_saved'] = sul.num_cached_queries
+```
 ## Learning Deterministic Systems
 
 ### Cache
