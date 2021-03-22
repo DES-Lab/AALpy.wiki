@@ -23,6 +23,19 @@ enables efficient learning of system models with large input space.
 If AALpy misses a feature that you need, you can easily extend it or request a feature.
 In case of any questions, start a discussion or open a pull request.
 
+## Documentation and Interactive Examples
+
+For the **official documentation** of all classes and methods check out:
+- https://emuskardin.github.io/AALpy/
+
+**Interactive examples** can be found in the [notebooks](https://github.com/emuskardin/AALpy/tree/master/notebooks) folder.
+If you want to interact/change those examples in the browser, click on the following badge. 
+
+[![Binder](https://notebooks.gesis.org/binder/badge_logo.svg)](https://notebooks.gesis.org/binder/v2/gh/emuskardin/AALpy/master)
+(Navigate to the _notebooks_ folder and select one notebook)
+
+In [Examples.py](https://github.com/emuskardin/AALpy/blob/master/Examples.py), many examples demonstrating all AALpy functionality are presented. 
+
 ## Usage
 
 All automata learning procedures follow this high-level approach:
