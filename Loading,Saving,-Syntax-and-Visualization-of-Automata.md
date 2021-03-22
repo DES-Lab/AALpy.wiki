@@ -2,7 +2,7 @@
 Automata are encoded in the .dot format.
 Deterministic automata (DFA, Mealy, Moore) follow the following syntax: https://automata.cs.ru.nl/Syntax/Overview
 
-ONFSM follow the Mealy machine syntax, where each possible input/output transition is encoded individually.
+ONFSM follows the Mealy machine syntax, where each possible input/output transition is encoded individually.
 
 ```
 digraph g {
@@ -58,9 +58,9 @@ digraph g {
 }
 ```
 
-# Loading,saving and visualization of automata
-Following code snippet shows how to load automata from file.
-Fore more details, check out the https://emuskardin.github.io/AALpy/aalpy/utils/FileHandler.html
+# Loading, saving, and visualization of automata
+The following code snippet shows how to load automata from the file.
+For more details, check out the https://emuskardin.github.io/AALpy/aalpy/utils/FileHandler.html
 
 ```python
 from aalpy.utils import save_automaton_to_file, load_automaton_from_file, visualize_automaton
