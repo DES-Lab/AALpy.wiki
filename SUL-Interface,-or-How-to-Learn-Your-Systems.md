@@ -19,7 +19,7 @@ For further examples on how to implement SUL refer to:
 # Input Alphabet
 
 Input alphabet is a list of any hashable object, most often strings or integers.
-In the step method of the SUL interface receives an element from input alphabet and
+In the step method of the SUL interface receives an element from the input alphabet and
 performs a system action based on it.
 
 From standard automatons (loaded from file/randomly generated), input alphabet can be obtained with:
@@ -34,7 +34,7 @@ To see how class methods and their arguments can be used as the elements of the 
 ***
 # Examples
 ## Example - RegexSUL
-Suppose that you want learn a regular expression. More precisely, you want to learn a grammar that accepts or rejects the same language as the regular expression.
+Suppose that you want to learn a regular expression. More precisely, you want to learn a grammar that accepts or rejects the same language as the regular expression.
 
 In Python, to check if the regular expression is matched one can use ``re`` module and its ``match`` method.
 So how do we go from ``re.match(some_regex, some_string)`` to the SUL that can be used to learn a DFA that represents such regex?
@@ -122,8 +122,8 @@ and
 ***
 ## Example - MQTT
 
-Suppose now that you want to learn a MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
-You downloaded some client, and want to learn the behavior of the broker. Usual client setup would have the following signature:
+Suppose now that you want to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
+You downloaded some clients, and want to learn the behavior of the broker. Usual client setup would have the following signature:
 
 ```python
 class MockMqttExample:
@@ -152,7 +152,7 @@ We can approach setting up the SUL in two ways.
 
 ### Standard Way
 
-Usually, we would define out input alphabet to be the abstract representation of possible actions.
+Usually, we would define our input alphabet to be the abstract representation of possible actions.
 Input alphabet for this experiment would be: ``` {connect, disconnect, publish, subscribe, unsubscribe}```.
 Each element of the abstract input alphabet will be mapped to the concrete method.
 For example:
@@ -234,9 +234,9 @@ and
 
 ### Learning Python Class
 
-Let us now consider this example as a challenge where we want to learn a behavior of some Python class.
+Let us now consider this example as a challenge where we want to learn the behavior of a Python class.
 In this case, we would simply wrap class methods and their arguments in the ``FunctionDecorator`` and use ``PyMethodSUL``.
-Reset is then implemented by reinitiazlizing the class.
+Reset is then implemented by reinitializing the class.
 
 ```python
 from aalpy.SULs import PyMethodSUL, FunctionDecorator
