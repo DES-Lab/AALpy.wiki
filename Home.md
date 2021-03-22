@@ -5,7 +5,7 @@ By implementing a single method and a few lines of
 configuration, you can start learning automata. 
 
 Whether you work with regular languages, or you want to learn models of 
-reactive systems, AALpy supports a wide range of modelling formalisms including 
+reactive systems, AALpy supports a wide range of modeling formalisms including 
 deterministic, non-deterministic, and stochastic automata. 
 You can use it to learn **deterministic finite automata**, **Moore machines**, 
 and **Mealy machines** of deterministic systems. 
@@ -14,8 +14,7 @@ stochastic behavior, you can use AALpy to learn **observable
 nondeterministic finite-state machines**, **Markov decision processes**, 
 or **stochastic transducers**.
 
-AALpy enables efficient learning by providing a **large array of equivalence 
-oracles**, implementing various **conformance testing** strategies. Learning 
+AALpy enables efficient learning by providing a **large array of equivalence oracles**, implementing various **conformance testing** strategies. Learning 
 is mostly based on Angluin's L* algorithm, for which AALpy supports a 
 selection of optimizations, including **efficient counterexample processing**.
 Finally, support for learning **abstracted nondeterministic Mealy machines** 
@@ -31,7 +30,7 @@ All automata learning procedures follow this high-level approach:
 - [Choose the equivalence oracle](https://github.com/emuskardin/AALpy/wiki/Equivalence-Oracles)
 - [Run the learning algorithm](https://github.com/emuskardin/AALpy/wiki/Setting-Up-Learning)
 
-The following snippet demonstrates a short example in which automaton is either loaded or randomly generated and then learned.
+The following snippet demonstrates a short example in which an automaton is either loaded or randomly generated and then learned.
 ```python
 from aalpy.utils import load_automaton_from_file, save_automaton_to_file, visualize_automaton, generate_random_dfa
 from aalpy.SULs import DfaSUL
@@ -61,7 +60,7 @@ learned_dfa = run_Lstar(alphabet, sul, eq_oracle, automaton_type='dfa')
 save_automaton_to_file(learned_dfa, path='Learned_Automaton', file_type='dot')
 visualize_automaton(learned_dfa)
 ```
-Other example that shows how easy it is to learn a regular expression with AALpy.
+Another example shows how easy it is to learn a regular expression with AALpy.
 For more details on this example take a look at - [How to learn Regex with AALpy](https://github.com/emuskardin/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
 
 ```python
