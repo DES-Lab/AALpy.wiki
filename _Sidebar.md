@@ -1,29 +1,23 @@
 # Overview
-### [Quick start](Quick-start)	 
+ [About AALpy](Home)	 
 
- [Examples](Examples)
+# Core Functionalities
+ [Integration with Custom Systems](SUL-Interface,-or-How-to-Learn-Your-Systems)
 
- [Features](Features)	
+ [Conformance Checking](Equivalence-Oracles)	
 
-# Test Design	
- [Interfaces](Interfaces)
+ [Learning](Setting-Up-Learning)	
 
- [XML specification](XML-specification)	
+# Helper Functionalities
+ [Random Automata Generation](Generation-of-Random-Automata)	
 
- [Test_create tool](Test_create-tool)	
+ [Saving, Loading, Visualizing Automata](Loading,Saving,-Syntax-and-Visualization-of-Automata)	
 
-# Running a test	
- [Local test](Local-test)	
+# Advanced Use
+ [Learning-based Testing](Learning-Based-Testing-with-AALpy)	
 
- [Remote test](Remote-test)	
+ [Learning-based Fuzzing](Learning-Based-Fuzzing-with-AALpy)
 
- [Pooling tests](Pooling-tests)	
-
- [Sample rate](Sample-rate)	
-
-# Other	
- [Analysis and diagnostics](Analysis-and-diagnostics)	
-
- [Troubleshooting](Troubleshooting)
-
+# Other
+ [Evaluation](Evaluation)	
   
