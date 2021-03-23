@@ -1,5 +1,3 @@
-# Learning-based testing setup
-
 Learning-based testing can be set up in 2 distinct ways:
 - we learn two or more systems and then cross-check their models for cases of non-conformance
 - we learn a single system and use its model as a hypothesis for the other systems
