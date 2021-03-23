@@ -11,7 +11,7 @@ Following are the parameters that are valid for learning deterministic, non-dete
 
 ### Printing Learning Progress
 
-Oftentimes we want to know the current status of learning.
+Oftentimes we would like to know the current status of learning.
 Therefore, we preset 4 printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
 They are set by setting the ``print_level`` parameter of the learning algorithm to one of the following:
 
@@ -93,7 +93,7 @@ if cache_and_non_det_check:
 ```
 ### Maximum Number of Learning Rounds
 
-Sometimes we want to stop learning earlier. It might be due to the model size or time constraints.
+Sometimes we would like to stop learning earlier. It might be due to the model size or time constraints.
 If `max_learning_rounds` is set, learning will terminated after `max_learning_rounds` value.
 
 ## Learning Deterministic Systems
@@ -107,7 +107,7 @@ https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
 
 ### Cache
 
-A cache is a multiset of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. **For all deterministic systems, the cache is enabled by default. We strongly suggest always leaving it enabled.**
+A cache is a set of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. **For all deterministic systems, the cache is enabled by default. We strongly suggest always leaving it enabled.**
 
 Usage of cache is important when learning non-simulated systems or systems where each step/reset is computational/time expansive. Little overhead introduced by the cache is not compatible with the speedup obtained by saving several membership queries.
 
