@@ -1,13 +1,13 @@
 # SUL Interface
 
-The system under learning (SUL) is a basic abstract class that all systems that you want to learn have to implement.
+The system under learning (SUL) is a basic abstract class that all systems that you would like to learn have to implement.
 When inferring loaded or randomly generated automata, one only has to pass it to the appropriate SUL found in 
 [aalpy/SULs/AutomataSUL.py](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/AutomataSUL.py).
-However, if you want to learn any other system, you have to implement a system reset and step method.
+However, if you would like to learn any other system, you have to implement a system reset and step method.
 
 Reset is divided in
 - pre() : initialization/startup of the system
-- post() : gracefull shutdown of the system/memory cleanup
+- post() : graceful shutdown of the system/memory cleanup
 
 The step method received an element of the input alphabet.
 Based on the received element certain action is performed.
@@ -34,12 +34,12 @@ To see how class methods and their arguments can be used as the elements of the 
 ***
 # Examples
 ## Example - RegexSUL
-Suppose that you want to learn a regular expression. More precisely, you want to learn a grammar that accepts or rejects the same language as the regular expression.
+Suppose that you would like to learn a regular expression. More precisely, you would like to learn a grammar that accepts or rejects the same language as the regular expression.
 
 In Python, to check if the regular expression is matched one can use ``re`` module and its ``match`` method.
 So how do we go from ``re.match(some_regex, some_string)`` to the SUL that can be used to learn a DFA that represents such regex?
 
-Let us examine the following code snippet that achieves such a task. In the constructor of the RegexSUL we pass a regular expression we want to learn.
+Let us examine the following code snippet that achieves such a task. In the constructor of the RegexSUL we pass a regular expression we would like to learn.
 
 In ``pre`` method, we initialize the system. In our case, we will simply reset the string that we will use to form membership queries to the empty string.
 
@@ -122,7 +122,7 @@ and
 ***
 ## Example - MQTT
 
-Suppose now that you want to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
+Suppose that you would like to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
 You downloaded some clients, and want to learn the behavior of the broker. Usual client setup would have the following signature:
 
 ```python
@@ -234,7 +234,7 @@ and
 
 ### Learning Python Class
 
-Let us now consider this example as a challenge where we want to learn the behavior of a Python class.
+Let us now consider this example as a challenge where we would like to learn the behavior of a Python class.
 In this case, we would simply wrap class methods and their arguments in the ``FunctionDecorator`` and use ``PyMethodSUL``.
 Reset is then implemented by reinitializing the class.
 
