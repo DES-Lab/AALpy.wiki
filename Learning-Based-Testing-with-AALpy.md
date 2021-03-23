@@ -12,9 +12,8 @@ If you would like to learn several systems that should conform to the same speci
 # client that we are going to learn
 mqtt_impl_1 = MqttSUL(client1)
 
-# clients that we are going to test
+# client(s) that we are going to test
 mqtt_impl2 = MqttSUL(client2)
-mqtt_impl3 = MqttSUL(client3)
 ...
 
 alphabet = client1.get_input_alphabet()
@@ -27,7 +26,8 @@ learned_model = run_Lstar(alphabet, sul, eq_oracle)
 # to do the Learning-based testing, we simply use the model as a hypothesis for other systems/implementations
 # in cases of non-conformance, counterexample will be returned
 
-eq_oracle = RandomWalkEqOracle(alphabet, mqtt_impl_2,num_steps = 5000,reset_after_cex=True)
+# note that the SUL passed to the eq_oracle is not the one we used for learning
+eq_oracle = RandomWalkEqOracle(alphabet, mqtt_impl_2, num_steps = 5000,reset_after_cex=True)
 
 counter_example = eq_oracle.find_cex(learned_model)
 if counter_example:
