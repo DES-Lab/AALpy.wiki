@@ -17,7 +17,7 @@ fuzzing_suls = [FuzzingSUL(system1), FuzzingSUL(system2), FuzzingSUL(system3)]
 
 while True:
     for sul in fuzzing_suls:
-        eo  = StatePrefixEqOracle(sul=sul, alphabet=alphabet, walks_per_state=100,rand_walk_len=15)
+        eo  = StatePrefixEqOracle(sul=sul, alphabet=alphabet, walks_per_state=20, walk_len=10)
         cex = eo.find_cex(base_model)
         if cex:
             print("Counterexample found")
