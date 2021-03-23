@@ -107,7 +107,7 @@ https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
 
 ### Automaton Type
 
-Select either 'dfa', 'mealy' or 'moore' to learn deterministic finite automaton, Mealy machine or Moore machine respectively.
+Set the parameter `automaton_type` to either `dfa`, `mealy` or `moore` to learn deterministic finite automaton, Mealy machine or Moore machine respectively.
 
 ### Cache
 
