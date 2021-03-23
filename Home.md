@@ -100,7 +100,8 @@ In order to make experiments reproducible, simply define a random seed at the be
 from random import seed
 seed(2) # all experiments will be reproducible
 ```
-###
+
+***
 
 Another example shows how easy it is to learn a regular expression with AALpy.
 For more details on this example take a look at - [How to learn Regex with AALpy](https://github.com/emuskardin/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
