@@ -12,7 +12,7 @@
 
  [Conformance Checking](Equivalence-Oracles)	
 
- [Learning Details](Setting-Up-Learning)	
+ [Setting Up Learning](Setting-Up-Learning)	
 
 # Helper Functionalities
  [Random Automata Generation](Generation-of-Random-Automata)	
