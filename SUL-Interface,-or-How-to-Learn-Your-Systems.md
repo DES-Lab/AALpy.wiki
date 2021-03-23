@@ -197,9 +197,6 @@ class MQTT_SUL(SUL):
 sul = MQTT_SUL()
 input_al = ['connect', 'disconnect', 'publish','subscribe', 'unsubscribe']
 
-    sul = MQTT_SUL()
-    input_al = ['connect', 'disconnect', 'publish','subscribe', 'unsubscribe']
-
 eq_oracle = RandomWalkEqOracle(input_al, sul, num_steps=2000, reset_after_cex=True, reset_prob=0.15)
 
 learned_mqtt= run_Lstar(input_al, sul, eq_oracle=eq_oracle, automaton_type='mealy', cache_and_non_det_check=True,
