@@ -57,6 +57,7 @@ digraph g {
   ...
 }
 ```
+For examples, check out [following models](https://github.com/emuskardin/AALpy/tree/master/DotModels).
 
 # Loading, saving, and visualization of automata
 The following code snippet shows how to load automata from the file.
