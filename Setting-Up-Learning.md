@@ -105,6 +105,10 @@ Most users can simply use the default values of the ``run_Lstar`` method with th
 For all possible variation of the basic L* algorithm, refer to:
 https://emuskardin.github.io/AALpy/aalpy/learning_algs/deterministic/LStar.html
 
+### Automaton Type
+
+Select either 'dfa', 'mealy' or 'moore' to learn deterministic finite automaton, Mealy machine or Moore machine respectively.
+
 ### Cache
 
 A cache is a set of all traces observed so far. It is encoded as a tree. We use this tree/cache to check for violations of determinism and to improve runtime by not performing unnecessary membership queries. **For all deterministic systems, the cache is enabled by default. We strongly suggest always leaving it enabled.**
