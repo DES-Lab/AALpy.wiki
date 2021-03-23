@@ -4,7 +4,7 @@ Learning-based testing can be set up in 2 distinct ways:
 
 Let us demonstrate how to set up the second case.
 
-If you would like to learn several systems that should conform to the same specification, reasonable assumption is that you can reuse `SUL` implementation for all systems. Note that this assumption is not necessary, but for brevity we will assume it.
+If you would like to learn several systems that should conform to the same specification, a reasonable assumption is that you can reuse `SUL` implementation for all systems. Note that this assumption is not necessary, but for brevity, we will assume it.
 
 ```python
 # client that we are going to learn
