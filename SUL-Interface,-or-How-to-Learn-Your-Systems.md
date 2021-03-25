@@ -1,6 +1,6 @@
 # SUL Interface
 
-The system under learning (SUL) is a basic abstract class that all systems that you would like to learn have to implement.
+The system under learning (SUL) is a basic abstract class that all systems you would like to learn have to implement.
 When inferring loaded or randomly generated automata, one only has to pass it to the appropriate SUL found in 
 [aalpy/SULs/AutomataSUL.py](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/AutomataSUL.py).
 However, if you would like to learn any other system, you have to implement a system reset and step method.
@@ -10,7 +10,7 @@ Reset is divided in
 - post() : graceful shutdown of the system/memory cleanup
 
 The step method received an element of the input alphabet.
-Based on the received element certain action is performed.
+Based on the received element, a certain action is performed.
 Membership query is a sequence of steps.
 
 For further examples on how to implement SUL refer to:
@@ -22,7 +22,7 @@ Input alphabet is a list of any hashable object, most often strings or integers.
 In the step method of the SUL interface receives an element from the input alphabet and
 performs a system action based on it.
 
-From standard automatons (loaded from file/randomly generated), input alphabet can be obtained with:
+From standard automatons (loaded from file/randomly generated), you can obtain input alphabet with:
 ```python
 automaton.get_input_alphabet()
 ```
@@ -36,16 +36,16 @@ To see how class methods and their arguments can be used as the elements of the 
 ## Example - RegexSUL
 Suppose that you would like to learn a regular expression. More precisely, you would like to learn a grammar that accepts or rejects the same language as the regular expression.
 
-In Python, to check if the regular expression is matched one can use ``re`` module and its ``match`` method.
-So how do we go from ``re.match(some_regex, some_string)`` to the SUL that can be used to learn a DFA that represents such regex?
+In Python, to check if the regular expression is matched, one can use ``re`` module and its ``match`` method.
+So how do we go from ``re.match(some_regex, some_string)`` to the SUL that can be used to learn a DFA representing such regex?
 
 Let us examine the following code snippet that achieves such a task. In the constructor of the RegexSUL we pass a regular expression we would like to learn.
 
-In ``pre`` method, we initialize the system. In our case, we will simply reset the string that we will use to form membership queries to the empty string.
+In ``pre`` method, we initialize the system. In our case, we will reset the string that we will use to form membership queries to the empty string.
 
-In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalisms ``None`` will never be passed to the step method, unless it is implicitly declared in the input alphabet.
+In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalisms ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
 
-In our example, we will simply append an element of the input alphabet, a character, to the ``self. string`` and return whether the resulting string is accepted by the regular expression.
+In our example, we will append an element of the input alphabet, a character, to the ``self. string`` and return whether the regular expression accepts the resulting string.
 Step method is called for all inputs in the membership query.
 
 ```python
@@ -123,7 +123,7 @@ and
 ## Example - MQTT
 
 Suppose that you would like to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
-You downloaded some clients, and want to learn the behavior of the broker. Usual client setup would have the following signature:
+You downloaded some clients and want to learn the behavior of the broker. Usual client setup would have the following signature:
 
 ```python
 class MockMqttExample:
@@ -205,7 +205,7 @@ learned_mqtt= run_Lstar(input_al, sul, eq_oracle=eq_oracle, automaton_type='meal
 visualize_automaton(learned_mqtt)
 ```
 
-When run, following output is observed:
+When run, the following output is observed:
 
 ```
 Hypothesis 1 has 3 states.
@@ -233,8 +233,8 @@ and
 
 ### Learning Python Class
 
-Let us now consider this example as a challenge where we would like to learn the behavior of a Python class.
-In this case, we would simply wrap class methods and their arguments in the ``FunctionDecorator`` and use ``PyMethodSUL``.
+Let us now consider this example as a challenge where we would like to learn a Python class's behavior.
+In this case, we would wrap class methods and their arguments in the ``FunctionDecorator`` and use ``PyMethodSUL``.
 Reset is then implemented by reinitializing the class.
 
 ```python
