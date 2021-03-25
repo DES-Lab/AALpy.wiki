@@ -1,5 +1,3 @@
-# Learning Deterministic Systems
-
 Following are the most important aspects of the deterministic automata learning that the user can change.
 Most users can simply use the default values of the ``run_Lstar`` method with the appropriate `automaton_type` value.
 `automaton_type` determines whether DFA, Mealy machine, or Moore machine will be learned.
