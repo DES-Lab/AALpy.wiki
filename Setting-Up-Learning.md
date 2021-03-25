@@ -95,12 +95,3 @@ if cache_and_non_det_check:
 
 Sometimes we would like to stop learning earlier. It might be due to the model size or time constraints.
 If `max_learning_rounds` is set, learning will terminated after `max_learning_rounds` value.
-
-## Learning Stochastic Systems
-
-For more details, please refer to: https://emuskardin.github.io/AALpy/aalpy/learning_algs/stochastic/StochasticLStar.html
-
-## Learning Non-Deterministic Systems
-
-For more details, please refer to:
-https://emuskardin.github.io/AALpy/aalpy/learning_algs/non_deterministic/OnfsmLstar.html
