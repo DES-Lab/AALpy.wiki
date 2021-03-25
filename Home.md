@@ -38,10 +38,12 @@ pip install pydot
 python setup.py install
 ```
 
-## Documentation and Examples
+## Documentation
 
 For the **official documentation** of all classes and methods, check out:
 - https://emuskardin.github.io/AALpy/documentation/index.html
+
+## Examples 
 
 **Interactive examples** can be found in the [notebooks](https://github.com/emuskardin/AALpy/tree/master/notebooks) folder.
 If you would like to interact/change those examples in the browser, click on the following badge. 
