@@ -1,18 +1,18 @@
 To learn any system, simply implement the reset (pre and post) and step methods of the SUL interface.
-For automata supported by AALpy, SUL implementations already exist. For a more detailed explanation and examples on how to implement the SUL interface take a look at the **SUL Interface, or How to Learn Your Systems** section of the Wiki.
+For automata supported by AALpy, SUL implementations already exist. For a more detailed explanation and examples on how to implement the SUL interface, look at the **SUL Interface or How to Learn Your Systems** section of the Wiki.
 
 Once you have implemented SUL, you need to select the equivalence oracle. For a more detailed discussion about conformance checking and equivalence oracles, please refer to the **Equivalence Oracles and Conformance Checking** section of the Wiki.
 
-Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us **some, but most used and valuable** parameters that you can customize while learning. For an in-depth look at all parameters, take a look at the official documentation.
+Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us describe ** shared** learning parameters that you can customize while learning. For an in-depth look at all parameters, take a look at the official documentation.
 
-Following are the parameters that are valid for learning deterministic, non-deterministic, and stochastic systems.
+Following shared parameters are valid for learning deterministic, non-deterministic, and stochastic systems.
 
 ## Common Learning Options
 
 ### Printing Learning Progress
 
-Oftentimes we would like to know the current status of learning.
-Therefore, we preset 4 printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
+Often we would like to know the current status of learning.
+Therefore, we preset four printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
 They are set by setting the ``print_level`` parameter of the learning algorithm to one of the following:
 
 - 0 -> No printing during learning
