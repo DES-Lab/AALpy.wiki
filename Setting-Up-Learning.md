@@ -3,7 +3,7 @@ For automata supported by AALpy, SUL implementations already exist. For a more d
 
 Once you have implemented SUL, you need to select the equivalence oracle. For a more detailed discussion about conformance checking and equivalence oracles, please refer to the **Equivalence Oracles and Conformance Checking** section of the Wiki.
 
-Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us describe ** shared** learning parameters that you can customize while learning. For an in-depth look at all parameters, take a look at the official documentation.
+Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us describe **shared** learning parameters that you can customize while learning. For an in-depth look at all parameters, take a look at the official documentation.
 
 Following shared parameters are valid for learning deterministic, non-deterministic, and stochastic systems.
 
