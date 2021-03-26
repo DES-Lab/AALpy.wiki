@@ -1,6 +1,7 @@
 # Syntax
 Automata are encoded in the .dot format.
-Deterministic automata (DFA, Mealy, Moore) follow the following syntax: https://automata.cs.ru.nl/Syntax/Overview
+Deterministic automata (DFA, Mealy, Moore) follow the following syntax: 
+- https://automata.cs.ru.nl/Syntax/Overview
 
 ONFSM follows the Mealy machine syntax, where each possible input/output transition is encoded individually.
 
