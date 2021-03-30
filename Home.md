@@ -38,30 +38,31 @@ pip install pydot
 python setup.py install
 ```
 
-## Documentation
+## Documentation and Wiki
+
+If you are interested in automata learning or would like to understand the automata learning process in more detail,
+please check out our **Wiki**. On Wiki, you will find more detailed examples on how to use AALpy.
+- <https://github.com/DES-Lab/AALpy/wiki>
 
 For the **official documentation** of all classes and methods, check out:
-- https://emuskardin.github.io/AALpy/documentation/index.html
+- <https://des-lab.github.io/AALpy/documentation/index.html>
 
-## Examples 
-
-**Interactive examples** can be found in the [notebooks](https://github.com/emuskardin/AALpy/tree/master/notebooks) folder.
-If you would like to interact/change those examples in the browser, click on the following badge. 
+**Interactive examples** can be found in the [notebooks](https://github.com/DES-Lab/AALpy/tree/master/notebooks) folder.
+If you would like to interact/change those examples in the browser, click on the following badge. (Navigate to the _notebooks_ folder and select one notebook)
 
 [![Binder](https://notebooks.gesis.org/binder/badge_logo.svg)](https://notebooks.gesis.org/binder/v2/gh/emuskardin/AALpy/master)
-(Navigate to the _notebooks_ folder and select one notebook)
 
-In [Examples.py](https://github.com/emuskardin/AALpy/blob/master/Examples.py), many examples demonstrating all AALpy functionality are presented. 
-
+[Examples.py](https://github.com/DES-Lab/AALpy/blob/master/Examples.py) contains many examples demonstrating all AALpy functionality are presented. 
 
 ## Usage
 
 All automata learning procedures follow this high-level approach:
-- [Define the input alphabet and system under learning (SUL)](https://github.com/emuskardin/AALpy/wiki/SUL-Interface,-or-How-to-Learn-Your-Systems)
-- [Choose the equivalence oracle](https://github.com/emuskardin/AALpy/wiki/Equivalence-Oracles)
-- [Run the learning algorithm](https://github.com/emuskardin/AALpy/wiki/Setting-Up-Learning)
+- [Define the input alphabet and system under learning (SUL)](https://github.com/DES-Lab/AALpy/wiki/SUL-Interface,-or-How-to-Learn-Your-Systems)
+- [Choose the equivalence oracle](https://github.com/DES-Lab/AALpy/wiki/Equivalence-Oracles)
+- [Run the learning algorithm](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning)
 
-The following snippet demonstrates a short example in which an automaton is either [loaded](https://github.com/emuskardin/AALpy/wiki/Loading,Saving,-Syntax-and-Visualization-of-Automata) or [randomly generated](https://github.com/emuskardin/AALpy/wiki/Generation-of-Random-Automata) and then [learned](https://github.com/emuskardin/AALpy/wiki/Setting-Up-Learning).
+The following snippet demonstrates a short example in which an automaton is either [loaded](https://github.com/DES-Lab/AALpy/wiki/Loading,Saving,-Syntax-and-Visualization-of-Automata) or [randomly generated](https://github.com/DES-Lab/AALpy/wiki/Generation-of-Random-Automata) and then [learned](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning).
+
 ```python
 from aalpy.utils import load_automaton_from_file, save_automaton_to_file, visualize_automaton, generate_random_dfa
 from aalpy.SULs import DfaSUL
@@ -101,7 +102,7 @@ seed(2) # all experiments will be reproducible
 ***
 
 Another example shows how easy it is to learn a regular expression with AALpy.
-For more details on this example, take a look at - [How to learn Regex with AALpy](https://github.com/emuskardin/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
+For more details on this example, take a look at - [How to learn Regex with AALpy](https://github.com/DES-Lab/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
 
 ```Python
 from aalpy.oracles import StatePrefixEqOracle
