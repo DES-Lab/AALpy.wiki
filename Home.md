@@ -102,7 +102,7 @@ seed(2) # all experiments will be reproducible
 ***
 
 Another example shows how easy it is to learn a regular expression with AALpy.
-For more details on this example, take a look at - [How to learn Regex with AALpy](https://github.com/DES-Lab/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems/_edit#example---regexsul)
+For more details on this example, take a look at - [How to learn Regex with AALpy](https://github.com/DES-Lab/AALpy/wiki/SUL-Interface%2C-or-How-to-Learn-Your-Systems#example---regexsul)
 
 ```Python
 from aalpy.oracles import StatePrefixEqOracle
