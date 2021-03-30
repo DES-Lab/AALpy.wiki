@@ -229,7 +229,7 @@ Visualized model saved to Model_Visualization.pdf.
 ```
 
 and
-![](https://github.com/emuskardin/AALpy/blob/master/docs/mqtt_example.PNG)
+![](https://github.com/DES-Lab/AALpy/blob/master/docs/mqtt_example.PNG)
 
 ### Learning Python Class
 
