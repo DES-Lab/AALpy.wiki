@@ -2,7 +2,7 @@
 
 The system under learning (SUL) is a basic abstract class that all systems you would like to learn have to implement.
 When inferring loaded or randomly generated automata, one only has to pass it to the appropriate SUL found in 
-[aalpy/SULs/AutomataSUL.py](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/AutomataSUL.py).
+[aalpy/SULs/AutomataSUL.py](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/AutomataSUL.py).
 However, if you would like to learn any other system, you have to implement a system reset and step method.
 
 Reset is divided in
@@ -14,7 +14,7 @@ Based on the received element, a certain action is performed.
 Membership query is a sequence of steps.
 
 For further examples on how to implement SUL refer to:
-[aalpy/SULs/](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/)
+[aalpy/SULs/](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/)
 
 # Input Alphabet
 
@@ -28,8 +28,8 @@ automaton.get_input_alphabet()
 ```
 
 To see how class methods and their arguments can be used as the elements of the input alphabet, check out
-[aalpy/SULs/PyMethodSUL](https://github.com/EdiMuskardin/AALpy/blob/master/aalpy/SULs/PyMethodSUL.py)
- and learnPythonClass in [Examples.py](https://github.com/EdiMuskardin/AALpy/blob/master/Examples.py).
+[aalpy/SULs/PyMethodSUL](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/PyMethodSUL.py)
+ and learnPythonClass in [Examples.py](https://github.com/DES-Lab/AALpy/blob/master/Examples.py).
 
 ***
 # Examples
@@ -43,7 +43,7 @@ Let us examine the following code snippet that achieves such a task. In the cons
 
 In ``pre`` method, we initialize the system. In our case, we will reset the string that we will use to form membership queries to the empty string.
 
-In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalisms ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
+In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalism ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
 
 In our example, we will append an element of the input alphabet, a character, to the ``self. string`` and return whether the regular expression accepts the resulting string.
 Step method is called for all inputs in the membership query.
@@ -117,7 +117,7 @@ Equivalence Query
 
 and 
 
-![](https://github.com/emuskardin/AALpy/blob/master/docs/regex_example_wiki.png)
+![](https://github.com/DES-Lab/AALpy/blob/master/docs/regex_example_wiki.png)
 
 ***
 ## Example - MQTT
