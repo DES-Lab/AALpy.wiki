@@ -1,2 +1,2 @@
 Model checking works, Wiki site and instruction are work in progress :)
- 
+In the meantime, you can see how to model check experiment in the learn_stochastic_system_and_do_model_checking method of the Examples.py
