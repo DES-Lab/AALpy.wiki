@@ -7,6 +7,7 @@ Equivalence oracles are found in AALpy are:
 - [Random Word](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/RandomWordEqOracle.html)
 - [Fixed Prefix + Random Walk](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/StatePrefixEqOracle.html)
 - [k-State Transition Coverage](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/kWayStateCoverageEqOracle.html)
+- [k-way Transition Coverage](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/kWayTransitionCoverageEqOracle.html)
 - [Transition/Same State Focus](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/TransitionFocusOracle.html)
 - [Complete Breadth-First Exploration](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/BreadthFirstExplorationEqOracle.html#BreadthFirstExplorationEqOracle)
 - [Cache-based](https://des-lab.github.io/AALpy/documentation/aalpy/oracles/CacheBasedEqOracle.html)
