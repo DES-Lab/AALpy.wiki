@@ -1,17 +1,17 @@
 # SUL Interface
 
-The system under learning (SUL) is a basic abstract class that all systems you would like to learn have to implement.
+The system under learning (SUL) is a basic abstract class that you have to implement for all systems you would like to learn.
 When inferring loaded or randomly generated automata, one only has to pass it to the appropriate SUL found in 
 [aalpy/SULs/AutomataSUL.py](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/AutomataSUL.py).
-However, if you would like to learn any other system, you have to implement a system reset and step method.
+However, if you would like to learn any other system, you have to implement a reset and step method.
 
 Reset is divided in
 - pre() : initialization/startup of the system
 - post() : graceful shutdown of the system/memory cleanup
 
 The step method received an element of the input alphabet.
-Based on the received element, a certain action is performed.
-Membership query is a sequence of steps.
+Based on the received element, an action associated with said input is performed on the system under learning.
+The membership query is implemented as a sequence of steps.
 
 For further examples on how to implement SUL refer to:
 [aalpy/SULs/](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/)
