@@ -15,7 +15,7 @@
  [Setting Up Learning](Setting-Up-Learning)	
 
 -  [Deterministic Learning](Learning-Deterministic-Systems)
--  [Non-deterministic Leraning](Learning-Non-Deterministic-Systems)
+-  [Non-deterministic Learning](Learning-Non-Deterministic-Systems)
 -  [Stochastic Learning](Learning-Stochastic-Systems)
 
 # Helper Functionalities
