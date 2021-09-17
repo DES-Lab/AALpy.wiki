@@ -7,6 +7,8 @@ Following [paper](https://link.springer.com/article/10.1007/s10994-016-5565-9) d
 Alergia is a passive algorithm, meaning that it will learn the automaton that conforms to the provided data.
 In this section, we will show the how to preprocess data so that it can be used with our implementation.
 
+AALpy has several most often used [functions that process data from files](https://github.com/DES-Lab/AALpy/blob/master/aalpy/utils/DataHandler.py), so that the data can be used for Algeria.
+
 ## Input data format for Markov Chain learning
 
 Input data for Markov Chain(MC) learning is a list of sequences over which MC will be constructed. <br>
