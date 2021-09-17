@@ -17,6 +17,7 @@
 -  [Deterministic Learning](Learning-Deterministic-Systems)
 -  [Non-deterministic Learning](Learning-Non-Deterministic-Systems)
 -  [Stochastic Learning](Learning-Stochastic-Systems)
+-  [Passive Stochastic Learning)(Alergia)
 
 # Helper Functionalities
  [Random Automata Generation](Generation-of-Random-Automata)	
