@@ -1,6 +1,6 @@
 # Alergia
 
-Alergia( and IOAlergia) is a passive automata learning algorithms suited for learning Markov Chains and Markov decision processes. <br>
+Alergia (and its input-output variant IOAlergia) is a passive automata learning algorithms suited for learning Markov Chains and Markov decision processes. <br>
 Following [paper](https://link.springer.com/article/10.1007/s10994-016-5565-9) describes both algorithms and served as basis for our implementation.
 
 # Data Format
