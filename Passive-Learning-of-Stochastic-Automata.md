@@ -32,5 +32,6 @@ Note that all sequences should start with the same element. If that is not the c
 
 ```
 
-
 **NOTE:** In each entry, first element is an output, followed by input-output tuples. If input-output pairs are not in tuples, IOAlergia will throw an error.
+
+**NOTE: This format is also used when learning deterministic Moore machines.**
