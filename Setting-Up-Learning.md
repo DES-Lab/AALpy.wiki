@@ -7,6 +7,14 @@ Once you have done so, you should have an input alphabet, implemented SUL, and a
 
 Following shared parameters are valid for learning deterministic, non-deterministic, and stochastic systems.
 
+### Remember the 3 stage process
+All active learning setup follow this 3 steps:
+- Implement the SUL interface with your custom system
+- Parametrize the equivalence oracle
+- Pass SUL and eq. oracle to the learning algorithm and configure it
+
+This process can be found in [every example](https://github.com/DES-Lab/AALpy/blob/master/Examples.py).
+
 ## Common Learning Options
 
 ### Printing Learning Progress
