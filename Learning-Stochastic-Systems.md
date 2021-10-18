@@ -1,11 +1,8 @@
-Wiki page still in construction.
-On high level, learning procedure is the same as for deterministic and non-deterministic systems.
-- Implement a SUL interface. With it learning algorithm will query the system.
-- Choose an Eq. Oracle
-- Setup the learning algorithm
+Active stochastic learning follows the same three step procedure as deterministic and non-deterministic learning. 
 
-Please follow the instruction found [here](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning) and on other related Wiki pages.
+Only differance is that you need to invoke `run_stochastic_Lstar`. Aside from input alphabet, SUL implementation, and equivalence oracle, you also need to provide `automaton_type` value. It can either be `mdp` or `smm`, for learning Markov decision processes or Stochastic Mealy machines respectively. Note that in most, but not all cases, `smm` is preferred as its representation is more compact and will learn faster. 
 
-Learning has no knowledge about SUL's structure (black-box). It only queries the SUL.
+For more details about parametirization, please refer to: https://des-lab.github.io/AALpy/documentation/aalpy/learning_algs/stochastic/StochasticLStar.html
 
-For more details, please refer to: https://des-lab.github.io/AALpy/documentation/aalpy/learning_algs/stochastic/StochasticLStar.html
+If you are interested in the algorithm itself, check out [L* Based Learning of MDPs](https://arxiv.org/abs/1906.12239) and we will provide link to the Stochastic Mealy Machine learning paper, that contains other optimizations, in near feature.
+
