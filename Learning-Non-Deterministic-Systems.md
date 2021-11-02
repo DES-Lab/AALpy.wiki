@@ -1,7 +1,7 @@
 Wiki page still in construction.
 On high level, learning procedure is the same as for deterministic and non-deterministic systems.
 - Implement a SUL interface. With it learning algorithm will query the system.
-- Choose an Eq. Oracle
+- Choose an Eq. Oracle (either Random Walk or Random Word)
 - Setup the learning algorithm
 
 Please follow the instruction found [here](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning) and on other related Wiki pages.
