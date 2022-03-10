@@ -238,7 +238,7 @@ In this case, we would wrap class methods and their arguments in the ``FunctionD
 Reset is then implemented by reinitializing the class.
 
 ```python
-from aalpy.SULs import PyMethodSUL, FunctionDecorator
+from aalpy.SULs import PyClassSUL, FunctionDecorator
 from aalpy.oracles import RandomWalkEqOracle
 from aalpy.learning_algs import run_Lstar
 from aalpy.utils import visualize_automaton
