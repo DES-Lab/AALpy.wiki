@@ -148,6 +148,7 @@ class MockMqttExample:
         ...
 ```
 
+Mock implementation of the MQTT protocol can be found in BenchmarksSULs.py under the name "MockMqttExample".
 We can approach setting up the SUL in two ways.
 
 ### Standard Way
@@ -169,7 +170,7 @@ Complete learning procedure would then look like this:
 from aalpy.base import SUL
 from aalpy.oracles import RandomWalkEqOracle
 from aalpy.learning_algs import run_Lstar
-from aalpy.utils import visualize_automaton
+from aalpy.utils import visualize_automaton, MockMqttExample
 
 class MQTT_SUL(SUL):
     def __init__(self):
