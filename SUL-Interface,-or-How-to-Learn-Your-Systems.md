@@ -241,9 +241,9 @@ Reset is then implemented by reinitializing the class.
 from aalpy.SULs import PyClassSUL, FunctionDecorator
 from aalpy.oracles import RandomWalkEqOracle
 from aalpy.learning_algs import run_Lstar
-from aalpy.utils import visualize_automaton
+from aalpy.utils import visualize_automaton, MockMqttExample
 
-# class 
+# class under learning (do not instantiate it)
 mqtt = MockMqttExample
 
 # methods weapped in the function decorators
