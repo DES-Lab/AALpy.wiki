@@ -25,7 +25,7 @@ digraph g {
 
 Markov Decision Processes follow the following syntax:
 - each state is encoded as: <state_id> [shape="circle" label=<state_output>];
-- each transition is encoded as: <origin_state_id> -> <destination_state_id>[label="<input>:<transition_probability>"];
+- each transition is encoded as: <origin_state_id> -> <destination_state_id>[label="<input_action>:<transition_probability>"];
 
 ```
 digraph g {
@@ -43,7 +43,7 @@ digraph g {
 
 Stochastic Transducer(Mealy machine) syntax is similar to the Mealy machine one, just with added transition probability.
 - each state is encoded as: <state_id> [shape="circle"];
-- each transition is encoded as: <origin_state_id> -> <destination_state_id>[label="<input>/<output>:<transition_probability>"];
+- each transition is encoded as: <origin_state_id> -> <destination_state_id>[label="<input_action>/<output>:<transition_probability>"];
 
 ```
 digraph g {
@@ -77,11 +77,16 @@ dfa = load_automaton_from_file(path='path_to_the_file', automaton_type='dfa')
 mealy = load_automaton_from_file(path='path_to_mealy', automaton_type='mealy', compute_prefixes=True)
 mdp = load_automaton_from_file(path='path_to_the_file', automaton_type='mdp')
 
+# newer version of aalpy also support
+mdp.save()
 # write dot representation of the automaton to file
 save_automaton_to_file(mdp, path='new_mdp.dot')
 
+
 # visualize automaton
 # supported formats are 'png', 'svg', 'pdf'
+dfa.visualize()
+# or
 visualize_automaton(dfa, file_type='pdf')
 
 # print dot representation of the automaton to standard output
