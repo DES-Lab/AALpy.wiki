@@ -1,5 +1,5 @@
 # Overview
- [About AALpy](Home)
+ [Home](Home)
 
  [Interactive Examples](https://github.com/emuskardin/AALpy/tree/master/notebooks)
 
