@@ -64,16 +64,16 @@ All automata learning procedures follow this high-level approach:
 The following snippet demonstrates a short example in which an automaton is either [loaded](https://github.com/DES-Lab/AALpy/wiki/Loading,Saving,-Syntax-and-Visualization-of-Automata) or [randomly generated](https://github.com/DES-Lab/AALpy/wiki/Generation-of-Random-Automata) and then [learned](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning).
 
 ```python
-from aalpy.utils import load_automaton_from_file, save_automaton_to_file, visualize_automaton, generate_random_dfa
+from aalpy.utils import load_automaton_from_file, generate_random_dfa
 from aalpy.SULs import DfaSUL
 from aalpy.oracles import RandomWalkEqOracle, StatePrefixEqOracle
 from aalpy.learning_algs import run_Lstar
 
 # load an automaton
-automaton = load_automaton_from_file('path_to_the_file.dot')
+# automaton = load_automaton_from_file('path_to_the_file.dot', automaton_type='')
 
 # or randomly generate one
-random_dfa = generate_random_dfa(alphabet=[1,2,3,4,5],num_states=2000, num_accepting_states=200)
+random_dfa = generate_random_dfa(alphabet=[1,2,3,4,5], num_states=10, num_accepting_states=2)
 
 # get input alphabet of the automaton
 alphabet = random_dfa.get_input_alphabet()
@@ -89,14 +89,8 @@ eq_oracle_2 = StatePrefixEqOracle(alphabet, sul, walks_per_state=20, walk_len=10
 learned_dfa = run_Lstar(alphabet, sul, eq_oracle, automaton_type='dfa')
 
 # save automaton to file and visualize it
-save_automaton_to_file(learned_dfa, path='Learned_Automaton', file_type='dot')
-visualize_automaton(learned_dfa)
-```
-
-To make experiments reproducible, define a random seed at the beginning of your program.
-```Python
-from random import seed
-seed(2) # all experiments will be reproducible
+learned_dfa.save()
+learned_dfa.visualize()
 ```
 
 ***
@@ -108,6 +102,7 @@ For more details on this example, take a look at - [How to learn Regex with AALp
 from aalpy.oracles import StatePrefixEqOracle
 from aalpy.SULs import RegexSUL
 from aalpy.learning_algs import run_Lstar
+from aalpy.utils import visualize_automaton
 
 regex = 'abc(b|c)+(ab|c)*'
 alphabet = ['a', 'b', 'c']
@@ -120,6 +115,7 @@ eq_oracle = StatePrefixEqOracle(alphabet, regex_sul, walks_per_state=100,
 learned_regex = run_Lstar(alphabet, regex_sul, eq_oracle, automaton_type='dfa', print_level=2)
 
 visualize_automaton(learned_regex)
+# or learned_regex.visualize()
 ```
 
 This code snippet results in:
