@@ -1,4 +1,6 @@
+[Learning-based fuzzing](https://github.com/DES-Lab/Learning-Based-Fuzzing) is a technique for stateful fuzzing of black-box systems.
 
+Following code snipped show how it can be set up with AALpy (on the high level).
 
 ```python
 imports ...
