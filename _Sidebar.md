@@ -20,7 +20,7 @@
 # Helper Functionalities
  [Random Automata Generation](Generation-of-Random-Automata)	
 
- [Saving, Loading, Visualizing Automata](Loading,Saving,-Syntax-and-Visualization-of-Automata)	
+ [Saving, Loading, Visualizing Automata](Loading,-Saving,-Syntax-and-Visualization-of-Automata)	
 
 # Advanced Use
  [Learning-based Testing](Learning-Based-Testing-with-AALpy)	
