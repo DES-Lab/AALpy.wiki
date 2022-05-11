@@ -15,7 +15,7 @@
 -  [Deterministic Learning](Learning-Deterministic-Systems)
 -  [Non-deterministic Learning](Learning-Non-Deterministic-Systems)
 -  [Stochastic Learning](Learning-Stochastic-Systems)
--  [Passive Deterministic Learning)(RPNI---Passive-Deterministic-Automata-Learning)
+-  [Passive Deterministic Learning](RPNI---Passive-Deterministic-Automata-Learning)
 -  [Passive Stochastic Learning](Passive-Learning-of-Stochastic-Automata)
 
 
