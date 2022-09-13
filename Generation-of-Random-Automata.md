@@ -12,13 +12,15 @@ So let us explain all possible functions and their parameters. They are imported
 * **num_states**: number of states
 * **alphabet**: input alphabet
 * **num_accepting_states**: number of accepting states (Default value = 1)
-* **compute_prefixes**: if true, shortest path to reach each state will be computed (Default value = False)        
+* **compute_prefixes**: if True, shortest path to reach each state will be computed (Default value = False)     
+* **ensure_minimality**: if True, random automaton will be minimal, otherwise it could be non-minimal   
 
 **generate_random_moore_machine** and **generate_random_mealy_machine**
 * **num_states**- number of states in the randomly generated automaton
 * **input_alphabet**: input alphabet
 * **output_alphabet**: output alphabet
-* **compute_prefixes**: if true, shortest path to reach each state will be computed (Default value = False)
+* **compute_prefixes**: if True, shortest path to reach each state will be computed (Default value = False)
+* **ensure_minimality**: if True, random automaton will be minimal, otherwise it could be non-minimal   
 
 **generate_random_ONFSM**
 * **num_states**: number of states
