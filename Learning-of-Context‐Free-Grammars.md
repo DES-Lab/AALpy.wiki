@@ -7,6 +7,8 @@ Visibly deterministic pushdown automata
 - `internal` symbols do not affect the stack
 - `deterministic` pushdown automata refers to the fact that the behavior of learned pushdown automata is deterministic, so it cannot, for example, learn languages like palindromes 
 
+Note that `call`, `return`, `internal` are disjoint sets.
+
 In the following example, we demonstrate how to learn a model that can recognize regular expressions:
 
 ```python
