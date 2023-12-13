@@ -17,6 +17,7 @@
 -  [Stochastic Learning](Learning-Stochastic-Systems)
 -  [Passive Deterministic Learning](RPNI---Passive-Deterministic-Automata-Learning)
 -  [Passive Stochastic Learning](Passive-Learning-of-Stochastic-Automata)
+-  [Context-Free Grammar Learning](https://github.com/DES-Lab/AALpy/wiki/Learning-of-Context%E2%80%90Free-Grammars)
 
 
 # Helper Functionalities
