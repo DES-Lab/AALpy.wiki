@@ -51,4 +51,7 @@ learned_model.visualize()
 
 Resulting in the following model:
 
-![Arithmetic Sevpa](https://github.com/DES-Lab/AALpy/blob/master/docs/arithmetic_sevpa.pdf)
+![](https://github.com/DES-Lab/AALpy/blob/master/docs/arithmeticSevpa.PNG)
+
+This model can be interpreted as:
+WIP
