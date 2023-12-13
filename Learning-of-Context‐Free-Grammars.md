@@ -11,6 +11,15 @@ Note that `call`, `return`, `internal` are disjoint sets.
 
 In the following example, we demonstrate how to learn a model that can recognize regular expressions:
 
+Learning follows same template as any other active learning:
+- define SUL
+- select one of the equivalence oracles. 
+- - Supported for VPA learning: RandomWordEqOracle, RandomWalkEqOracle, StatePrefixEqOracle
+- - Initialize with alphabet as sevpa_alphabet.get_merged_alphabet()
+- Run KV learning as usually, just with automaton_type='vpa'
+
+Biggest difference is in the definition of input alphabet: it has to be an instance of SevpaAlphabet with defined internal (can be empty), call, and return alphabets (use lists for reproducabilty).
+
 ```python
 from aalpy.base import SUL
 from aalpy.automata import SevpaAlphabet
@@ -67,5 +76,3 @@ Resulting in the following model:
 
 ![](https://github.com/DES-Lab/AALpy/blob/master/docs/arithmeticSevpa.PNG)
 
-This model can be interpreted as:
-WIP
