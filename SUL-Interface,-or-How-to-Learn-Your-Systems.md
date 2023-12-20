@@ -13,7 +13,7 @@ The step method received an element of the input alphabet.
 Based on the received element, an action associated with said input is performed on the system under learning.
 The membership query is implemented as a sequence of steps.
 
-For further examples on how to implement SUL refer to:
+For further examples of how to implement SUL refer to:
 [aalpy/SULs/](https://github.com/DES-Lab/AALpy/blob/master/aalpy/SULs/)
 
 # Input Alphabet
@@ -41,12 +41,12 @@ So how do we go from ``re.match(some_regex, some_string)`` to the SUL that can b
 
 Let us examine the following code snippet that achieves such a task. In the constructor of the RegexSUL we pass a regular expression we would like to learn.
 
-In ``pre`` method, we initialize the system. In our case, we will reset the string that we will use to form membership queries to the empty string.
+In the ``pre`` method, we initialize the system. In our case, we will reset the string that we will use to form membership queries to the empty string.
 
 In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalism ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
 
 In our example, we will append an element of the input alphabet, a character, to the ``self. string`` and return whether the regular expression accepts the resulting string.
-Step method is called for all inputs in the membership query.
+The ``step`` method is called for all inputs in the membership query.
 
 ```python
 import re
@@ -75,8 +75,8 @@ class RegexSUL(SUL):
         return True if re.match(self.regex, self.string) else False
 ```
 
-Once such SUL is implemented, let us connect learn a concrete regular expression.
-Lets define random regex over ['a', 'b', 'c'] input alphabet. Furthermore we use _StatePrefixEqOracle_, as it ensures good test coverage.
+Once such SUL is implemented, let us learn a concrete regular expression.
+Let's define random regex over ['a', 'b', 'c'] input alphabet. Furthermore, we use _StatePrefixEqOracle_, as it ensures good test coverage.
 
 ```python
 regex = 'abc(b|c)+(ab|c)*'
@@ -123,7 +123,7 @@ and
 ## Example - MQTT
 
 Suppose that you would like to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
-You downloaded some clients and want to learn the behavior of the broker. Usual client setup would have the following signature:
+You downloaded some clients and want to learn the behavior of the broker. The usual client setup would have the following signature:
 
 ```python
 class MockMqttExample:
@@ -154,7 +154,7 @@ We can approach setting up the SUL in two ways.
 ### Standard Way
 
 Usually, we would define our input alphabet to be the abstract representation of possible actions.
-Input alphabet for this experiment would be: ``` {connect, disconnect, publish, subscribe, unsubscribe}```.
+The input alphabet for this experiment would be: ``` {connect, disconnect, publish, subscribe, unsubscribe}```.
 Each element of the abstract input alphabet will be mapped to the concrete method.
 For example:
 
@@ -164,7 +164,7 @@ For example:
 ...
 ```
 
-Complete learning procedure would then look like this:
+The complete learning procedure would then look like this:
 
 ```python
 from aalpy.base import SUL
@@ -262,4 +262,4 @@ learned_mqtt = run_Lstar(input_al, sul, eq_oracle=eq_oracle, automaton_type='mea
 visualize_automaton(learned_mqtt)
 ```
 
-Execution yields the same results as previously stated MQTT example.
+Execution yields the same results as the previously stated MQTT example.
