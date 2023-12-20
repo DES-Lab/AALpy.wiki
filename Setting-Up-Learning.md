@@ -3,12 +3,12 @@ For automata supported by AALpy, SUL implementations already exist. For a more d
 
 Once you have implemented SUL, you need to select the equivalence oracle. For a more detailed discussion about conformance checking and equivalence oracles, please refer to the **Equivalence Oracles and Conformance Checking** section of the Wiki.
 
-Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us describe **shared** learning parameters that you can customize while learning. For an in-depth look at all parameters, take a look at the official documentation.
+Once you have done so, you should have an input alphabet, implemented SUL, and an equivalence oracle. Now let us describe **shared** learning parameters you can customize while learning. For an in-depth look at all parameters, take a look at the code/Examples/Wiki.
 
-Following shared parameters are valid for learning deterministic, non-deterministic, and stochastic systems.
+The following shared parameters are valid for learning deterministic, non-deterministic, and stochastic systems.
 
 ### Remember the 3 stage process
-All active learning setup follow this 3 steps:
+All active learning setups follow these 3 steps:
 - Implement the SUL interface with your custom system
 - Parametrize the equivalence oracle
 - Pass SUL and eq. oracle to the learning algorithm and configure it
@@ -20,10 +20,10 @@ This process can be found in [every example](https://github.com/DES-Lab/AALpy/bl
 ### Printing Learning Progress
 
 Often we would like to know the current status of learning.
-Therefore, we preset four printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
+Therefore, we present four printing options. Option 3 includes printout from option 2 and 1, and option 2 include printouts from option 2.
 They are set by setting the ``print_level`` parameter of the learning algorithm to one of the following:
 
-- 0 -> No printing during learning
+- 0 -> No printing during learning or after learning
 - 1 -> Only display learning statistics when the learning is done
 - 2 -> In each learning round, print the number of states of the current hypothesis
 - 3 -> In each learning round, print the complete observation table
@@ -82,7 +82,7 @@ Prefixes / E set |()    |('b',) |('a',)
 
 ### Returning Learning Statistics
 
-If `return_data` is set to True, dictionary containing following values will be returned alongside the hypothesis once the learning is done.
+If `return_data` is set to True, the dictionary containing the following values will be returned alongside the hypothesis once the learning is done.
 ```python
 info = {
     'learning_rounds': learning_rounds,
@@ -95,11 +95,11 @@ info = {
     'eq_oracle_time': eq_query_time,
     'total_time': total_time
 }
-# additional field for deterministic systems
+# Additional field for deterministic systems
 if cache_and_non_det_check:
     info['cache_saved'] = sul.num_cached_queries
 ```
 ### Maximum Number of Learning Rounds
 
 Sometimes we would like to stop learning earlier. It might be due to the model size or time constraints.
-If `max_learning_rounds` is set, learning will terminated after `max_learning_rounds` value.
+If `max_learning_rounds` is set, learning will terminated after the `max_learning_rounds` value.
