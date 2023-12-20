@@ -13,14 +13,7 @@ If the system that you would like to learn shows non-deterministic or
 stochastic behavior, AALpy allows you to learn **observable
 nondeterministic finite-state machines**, **Markov decision processes**, 
 or **stochastic Mealy machines**.
-
-AALpy enables efficient learning by providing a **large set of equivalence oracles**, implementing various **conformance testing** strategies. Learning 
-is mostly based on Angluin's [L* algorithm](https://people.eecs.berkeley.edu/~dawnsong/teaching/s10/papers/angluin87.pdf), for which AALpy supports a 
-selection of optimizations, including **efficient counterexample processing**.
-Finally, support for learning **abstracted non-deterministic Mealy machines** 
-enables efficient learning of system models with large input space. 
-
-If you miss a specific feature in AALpy, you can easily extend it. 
+AALpy enables efficient learning by providing a **large set of equivalence oracles**, implementing various **conformance testing** strategies. 
 
 ## Installation
 
@@ -99,7 +92,6 @@ For more details on this example, take a look at - [How to learn Regex with AALp
 from aalpy.oracles import StatePrefixEqOracle
 from aalpy.SULs import RegexSUL
 from aalpy.learning_algs import run_Lstar
-from aalpy.utils import visualize_automaton
 
 regex = 'abc(b|c)+(ab|c)*'
 alphabet = ['a', 'b', 'c']
@@ -111,8 +103,8 @@ eq_oracle = StatePrefixEqOracle(alphabet, regex_sul, walks_per_state=100,
 
 learned_regex = run_Lstar(alphabet, regex_sul, eq_oracle, automaton_type='dfa', print_level=2)
 
-visualize_automaton(learned_regex)
-# or learned_regex.visualize()
+
+or learned_regex.visualize()
 ```
 
 This code snippet results in:
