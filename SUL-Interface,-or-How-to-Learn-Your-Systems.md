@@ -120,7 +120,7 @@ and
 ![](https://github.com/DES-Lab/AALpy/blob/master/docs/regex_example_wiki.png)
 
 ***
-## Example - MQTT
+## Example - MQTT Protocol
 
 Suppose that you would like to learn an MQTT protocol. What would be the input alphabet, and how would you implement the SUL interface?
 You downloaded some clients and want to learn the behavior of the broker. The usual client setup would have the following signature:
