@@ -43,7 +43,7 @@ Let us examine the following code snippet that achieves such a task. In the cons
 
 In the ``pre`` method, we initialize the system. In our case, we will reset the string that we will use to form membership queries to the empty string.
 
-In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs and Moore machines, we have to ensure that we account for the ``None`` input. For Mealy machines, non-deterministic or stochastic formalism ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
+In the step method, an element of the input alphabet, denoted by 'letter' will be received as an argument. When learning DFAs, Moore machines, or MDPs, we have to ensure that we account for the ``None``, as ``None`` is used to query the current state. For Mealy machines, non-deterministic or stochastic formalism ``None`` will never be passed to the step method unless implicitly declared in the input alphabet.
 
 In our example, we will append an element of the input alphabet, a character, to the ``self. string`` and return whether the regular expression accepts the resulting string.
 The ``step`` method is called for all inputs in the membership query.
