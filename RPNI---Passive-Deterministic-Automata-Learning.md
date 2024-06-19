@@ -27,3 +27,6 @@ is in the data set, then its prefixes also have to be in the data set:
 ((a), 'label'),
 ```
 
+## Helper function
+
+If you have a list of tuples that contain input-output pairs, you can use `convert_i_o_traces_for_RPNI` those to the RPNI format.
