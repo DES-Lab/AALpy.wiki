@@ -49,33 +49,45 @@ All automata learning procedures follow this high-level approach:
 The following snippet demonstrates a short example in which an automaton is either [loaded](https://github.com/DES-Lab/AALpy/wiki/Loading,Saving,-Syntax-and-Visualization-of-Automata) or [randomly generated](https://github.com/DES-Lab/AALpy/wiki/Generation-of-Random-Automata) and then [learned](https://github.com/DES-Lab/AALpy/wiki/Setting-Up-Learning).
 
 ```python
-from aalpy.utils import load_automaton_from_file, generate_random_dfa
-from aalpy.SULs import DfaSUL
-from aalpy.oracles import RandomWalkEqOracle, StatePrefixEqOracle
-from aalpy.learning_algs import run_Lstar
+from aalpy.utils import load_automaton_from_file, generate_random_deterministic_automata
+from aalpy.SULs import AutomatonSUL
+from aalpy.oracles import RandomWalkEqOracle
+from aalpy.learning_algs import run_Lstar, run_KV
 
 # load an automaton
-# automaton = load_automaton_from_file('path_to_the_file.dot', automaton_type='')
+# automaton = load_automaton_from_file('path_to_the_file.dot', automaton_type='dfa')
 
 # or randomly generate one
-random_dfa = generate_random_dfa(alphabet=[1,2,3,4,5], num_states=10, num_accepting_states=2)
+random_dfa = generate_random_deterministic_automata(automaton_type='dfa', num_states=8, 
+                                                    input_alphabet_size=5, output_alphabet_size=2)
 
 # get input alphabet of the automaton
 alphabet = random_dfa.get_input_alphabet()
 
+# loaded or randomly generated automata are considered as BLACK-BOX that is queried
+# learning algorithm has no knowledge about its structure
 # create a SUL instance for the automaton/system under learning
-sul = DfaSUL(random_dfa)
+sul = AutomatonSUL(random_dfa)
 
 # define the equivalence oracle
 eq_oracle = RandomWalkEqOracle(alphabet, sul, num_steps=5000, reset_prob=0.09)
-eq_oracle_2 = StatePrefixEqOracle(alphabet, sul, walks_per_state=20, walk_len=10)
 
 # start learning
-learned_dfa = run_Lstar(alphabet, sul, eq_oracle, automaton_type='dfa')
+# run_KV is for the most part reacquires much fewer interactions with the system under learning
+learned_dfa = run_KV(alphabet, sul, eq_oracle, automaton_type='dfa')
+# or run L*
+# learned_dfa_lstar = run_Lstar(alphabet, sul, eq_oracle, automaton_type='dfa')
 
 # save automaton to file and visualize it
+# save_automaton_to_file(learned_dfa, path='Learned_Automaton', file_type='dot')
+# or
 learned_dfa.save()
+
+# visualize automaton
+# visualize_automaton(learned_dfa)
 learned_dfa.visualize()
+# or just print its DOT representation
+print(learned_dfa)
 ```
 
 ***
