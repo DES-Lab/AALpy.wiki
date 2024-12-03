@@ -32,6 +32,3 @@ So let us explain all possible functions and their parameters. They are imported
 * **num_states**: number of states
 * **len_input**: number of inputs
 * **num_unique_outputs**: number of outputs
-
-For more details, check out the 
-- https://des-lab.github.io/AALpy/documentation/aalpy/utils/AutomatonGenerators.html
