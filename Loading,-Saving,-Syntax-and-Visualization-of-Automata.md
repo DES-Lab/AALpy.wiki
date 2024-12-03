@@ -64,9 +64,6 @@ For examples, check out [following models](https://github.com/emuskardin/AALpy/t
 The following code snippet shows how to load automata from the file.
 When loading automaton form file, specify its `automaton_type` to one of `['dfa', 'mealy', 'moore', 'mdp', 'smm', 'onfsm']`.
 
-For more details, check out the 
-- https://des-lab.github.io/AALpy/documentation/aalpy/utils/FileHandler.html
-
 ```python
 from aalpy.utils import save_automaton_to_file, load_automaton_from_file, visualize_automaton
 
