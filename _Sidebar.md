@@ -18,6 +18,7 @@
 -  [Passive Deterministic Learning](RPNI---Passive-Deterministic-Automata-Learning)
 -  [Passive Stochastic Learning](Passive-Learning-of-Stochastic-Automata)
 -  [Context-Free Grammar Learning](https://github.com/DES-Lab/AALpy/wiki/Learning-of-Context%E2%80%90Free-Grammars)
+-  [Generalized State-Merging Framework](https://github.com/DES-Lab/AALpy/wiki/Generalized-State%E2%80%90Merging-Framework)
 
 
 # Helper Functionalities
