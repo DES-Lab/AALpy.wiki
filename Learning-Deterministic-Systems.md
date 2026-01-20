@@ -17,5 +17,5 @@ When is it acceptable to disable the cache? If the system you are learning has f
 
 ### Counterexample Processioning
 
-AALpy offers 3 different counterexample processing options. We suggest using Riverst-Schapire counterexample processing.
-Users can select either `None`, `'rs'` (Riverst-Schapire), or `'longest_prefix'` (Shahbaz-Groz) as a counterexample processing strategy. If no counterexample processing is selected, then the consistency check will be used. 
+AALpy offers 3 different counterexample processing options. We suggest using Rivest-Schapire counterexample processing.
+Users can select either `None`, `'rs'` (Rivest-Schapire), or `'longest_prefix'` (Shahbaz-Groz) as a counterexample processing strategy. If no counterexample processing is selected, then the consistency check will be used. 
