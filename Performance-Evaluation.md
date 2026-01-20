@@ -1,7 +1,7 @@
 All experiments were conducted on the Dell Lattitude 5410. **PyPy 3.9** was used instead of **CPython**. With **CPython**, all experiments will take several times (3-6x) longer. 
 
 ## Deterministic Learning
-The runtime of the deterministic L* with respect to the automaton's size (left) and alphabet size (right). In the first scenario, the alphabet size was set to 10, while in the second scenario number of states was set to 1000. We see a linear increase in runtime with respect to the automaton size. In the right graph, we see an interesting trend. From the alphabet size of 50 onward, DFA's are less affected by the increase in alphabet size than Mealy and Moore machined. We used Rivest-Shapiro counterexample processing and no caching.
+The runtime of the deterministic L* with respect to the automaton's size (left) and alphabet size (right). In the first scenario, the alphabet size was set to 10, while in the second scenario number of states was set to 1000. We see a linear increase in runtime with respect to the automaton size. In the right graph, we see an interesting trend. From the alphabet size of 50 onward, DFA's are less affected by the increase in alphabet size than Mealy and Moore machined. We used Rivest-Schapire counterexample processing and no caching.
 ![Deterministic Evaluation](https://github.com/DES-Lab/AALpy/blob/master/Benchmarking/deterministic_evaluation.PNG)
 
 When inferring real-world systems, minimal overhead/computation introduced by AALpy pales in comparison to the interaction with the system. Therefore, when inferring deterministic systems use of caching is very much advised.
